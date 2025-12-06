@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ứng dụng Quản lý Lịch trình</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .main-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 30px;
+      }
+
+      .section {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        border-left: 4px solid #667eea;
+      }
+
+      .section h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+        font-weight: 500;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 1em;
+        transition: border-color 0.3s;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .parse-section {
+        grid-column: 1 / -1;
+      }
+
+      .parse-result {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+        margin-top: 15px;
+        display: none;
+      }
+
+      .parse-result.show {
+        display: block;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .parse-result h3 {
+        color: #667eea;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+      }
+
+      .parse-result p {
+        margin: 8px 0;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .schedules-list {
+        grid-column: 1 / -1;
+      }
+
+      .schedule-item {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 15px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: start;
+        gap: 15px;
+        transition: box-shadow 0.2s;
+      }
+
+      .schedule-item:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .schedule-info {
+        flex: 1;
+      }
+
+      .schedule-title {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+      }
+
+      .schedule-meta {
+        font-size: 0.9em;
+        color: #666;
+        margin: 5px 0;
+      }
+
+      .schedule-badge {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.85em;
+        margin-right: 5px;
+      }
+
+      .schedule-actions {
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .btn-small {
+        padding: 8px 12px;
+        font-size: 0.9em;
+        width: auto;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-edit {
+        background: #28a745;
+        color: white;
+      }
+
+      .btn-edit:hover {
+        background: #218838;
+      }
+
+      .btn-delete {
+        background: #dc3545;
+        color: white;
+      }
+
+      .btn-delete:hover {
+        background: #c82333;
+      }
+
+      .suggestion-items {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .suggestion-item {
+        background: white;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+      }
+
+      .suggestion-label {
+        font-weight: 600;
+        color: #667eea;
+        font-size: 0.9em;
+      }
+
+      .suggestion-value {
+        color: #333;
+        margin-top: 5px;
+      }
+
+      .loading {
+        text-align: center;
+        color: #667eea;
+        font-style: italic;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        display: none;
+      }
+
+      .error.show {
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .main-content {
+          grid-template-columns: 1fr;
+        }
+
+        .schedule-item {
+          grid-template-columns: 1fr;
+        }
+
+        .suggestion-items {
+          grid-template-columns: 1fr;
+        }
+
+        header h1 {
+          font-size: 1.8em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📅 Quản lý Lịch trình</h1>
+        <p>Ứng dụng quản lý lịch cá nhân với xử lý Tiếng Việt thông minh</p>
+      </header>
+
+      <div class="main-content">
+        <!-- Parse Section -->
+        <div class="parse-section section">
+          <h2>🤖 Phân tích Văn bản</h2>
+          <div class="error" id="parseError"></div>
+
+          <div class="form-group">
+            <label for="parseText">Nhập lịch trình bằng Tiếng Việt:</label>
+            <textarea
+              id="parseText"
+              placeholder="VD: Nhắc tôi họp nhóm lúc 10h sáng mai ở phòng 304"
+            ></textarea>
+          </div>
+
+          <button onclick="parseText()">Phân tích</button>
+
+          <div class="parse-result" id="parseResult">
+            <h3>Kết quả phân tích:</h3>
+            <div id="parseResultContent"></div>
+            <button onclick="useAsSchedule()" style="margin-top: 15px">
+              Tạo lịch từ kết quả này
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Schedule Section -->
+        <div class="section">
+          <h2>➕ Thêm lịch trình</h2>
+          <div class="error" id="addError"></div>
+
+          <div class="form-group">
+            <label for="title">Tiêu đề:</label>
+            <input type="text" id="title" placeholder="VD: Họp nhóm" />
+          </div>
+
+          <div class="form-group">
+            <label for="date">Ngày:</label>
+            <input type="date" id="date" />
+          </div>
+
+          <div class="form-group">
+            <label for="time">Giờ:</label>
+            <input type="time" id="time" />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Địa điểm:</label>
+            <input type="text" id="location" placeholder="VD: Phòng 304" />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Loại lịch:</label>
+            <select id="category">
+              <option value="">-- Chọn --</option>
+              <option value="meeting">Họp</option>
+              <option value="study">Học tập</option>
+              <option value="appointment">Cuộc hẹn</option>
+              <option value="shopping">Mua sắm</option>
+              <option value="entertainment">Giải trí</option>
+              <option value="birthday">Sinh nhật</option>
+              <option value="gym">Tập luyện</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reminder">Nhắc nhở trước:</label>
+            <input type="text" id="reminder" placeholder="VD: 15 phút" />
+          </div>
+
+          <button onclick="addSchedule()">Thêm lịch</button>
+        </div>
+
+        <!-- Schedules List -->
+        <div class="schedules-list section">
+          <h2>📋 Danh sách lịch trình</h2>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Tìm kiếm theo tiêu đề, địa điểm, loại..."
+              style="
+                flex: 1;
+                padding: 8px;
+                border-radius: 6px;
+                border: 1px solid #ddd;
+              "
+            />
+            <button onclick="loadSchedules()" style="width: 140px">
+              Làm mới
+            </button>
+          </div>
+          <div id="schedulesList"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Reminder popup modal -->
+    <div
+      id="reminderModal"
+      style="
+        display: none;
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 2000;
+        max-width: 320px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      "
+    >
+      <div style="padding: 12px; border-left: 6px solid #667eea">
+        <div
+          id="reminderTitle"
+          style="font-weight: 700; color: #333; margin-bottom: 6px"
+        ></div>
+        <div
+          id="reminderBody"
+          style="color: #555; font-size: 0.95em; margin-bottom: 10px"
+        ></div>
+        <div style="display: flex; gap: 8px">
+          <button
+            id="reminderDismiss"
+            style="
+              flex: 1;
+              padding: 8px;
+              background: #dc3545;
+              color: #fff;
+              border: none;
+              border-radius: 6px;
+              cursor: pointer;
+            "
+          >
+            Đã nhận
+          </button>
+          <button
+            id="reminderSnooze"
+            style="
+              flex: 1;
+              padding: 8px;
+              background: #ffc107;
+              color: #111;
+              border: none;
+              border-radius: 6px;
+              cursor: pointer;
+            "
+          >
+            Hoãn 5 phút
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Edit modal -->
+    <div
+      id="editModal"
+      style="
+        display: none;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3000;
+        width: 400px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      "
+    >
+      <div style="padding: 16px">
+        <h3 style="margin-bottom: 8px; color: #333">Sửa lịch</h3>
+        <input type="hidden" id="edit_id" />
+        <div style="margin-bottom: 8px">
+          <input
+            id="edit_title"
+            placeholder="Tiêu đề"
+            style="
+              width: 100%;
+              padding: 8px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+            "
+          />
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 8px">
+          <input
+            id="edit_date"
+            type="date"
+            style="
+              flex: 1;
+              padding: 8px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+            "
+          /><input
+            id="edit_time"
+            type="time"
+            style="
+              width: 120px;
+              padding: 8px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+            "
+          />
+        </div>
+        <div style="margin-bottom: 8px">
+          <input
+            id="edit_location"
+            placeholder="Địa điểm"
+            style="
+              width: 100%;
+              padding: 8px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+            "
+          />
+        </div>
+        <div style="margin-bottom: 8px">
+          <select
+            id="edit_category"
+            style="
+              width: 100%;
+              padding: 8px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+            "
+          >
+            <option value="">-- Chọn --</option>
+            <option value="meeting">Họp</option>
+            <option value="study">Học</option>
+            <option value="appointment">Cuộc hẹn</option>
+            <option value="shopping">Mua sắm</option>
+            <option value="entertainment">Giải trí</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 8px">
+          <input
+            id="edit_reminder"
+            placeholder="Nhắc trước (VD: 15 phút)"
+            style="
+              width: 100%;
+              padding: 8px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+            "
+          />
+        </div>
+        <div style="margin-bottom: 8px">
+          <input
+            id="edit_participants"
+            placeholder="Người tham gia (phân tách bằng ,)"
+            style="
+              width: 100%;
+              padding: 8px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+            "
+          />
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button
+            onclick="saveEdit()"
+            style="
+              flex: 1;
+              background: #28a745;
+              color: #fff;
+              padding: 10px;
+              border-radius: 6px;
+              border: none;
+            "
+          >
+            Lưu
+          </button>
+          <button
+            onclick="closeEditModal()"
+            style="
+              flex: 1;
+              background: #6c757d;
+              color: #fff;
+              padding: 10px;
+              border-radius: 6px;
+              border: none;
+            "
+          >
+            Hủy
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Schedules cache for search/edit
+      let schedulesCache = [];
+      // Reminder helper: track shown reminders in localStorage to avoid repeated popups
+      const REMINDERS_KEY = "shownReminders_v1";
+      function getShownReminders() {
+        try {
+          return JSON.parse(localStorage.getItem(REMINDERS_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+      function addShownReminder(key) {
+        const arr = getShownReminders();
+        arr.push(key);
+        localStorage.setItem(REMINDERS_KEY, JSON.stringify(arr));
+      }
+
+      // Parse reminder text like "15 phút" or "Remind 15 phút before" => minutes
+      function parseReminderToMinutes(rem) {
+        if (!rem) return 0;
+        rem = rem.toString().toLowerCase();
+        const m = rem.match(/(\d+)\s*phút/);
+        if (m) return parseInt(m[1]);
+        const h = rem.match(/(\d+)\s*giờ/);
+        if (h) return parseInt(h[1]) * 60;
+        // fallback: try number only
+        const n = rem.match(/(\d+)/);
+        if (n) return parseInt(n[1]);
+        return 0;
+      }
+
+      // Build Date object from schedule's date and time
+      function scheduleDateTime(schedule) {
+        if (!schedule.date) return null;
+        let timeStr = schedule.time || "";
+        // Normalize formats like '10:00' or '10' or '10:00:00'
+        if (/^[0-9]{1,2}$/.test(timeStr))
+          timeStr = timeStr.padStart(2, "0") + ":00";
+        if (timeStr && !timeStr.includes(":")) timeStr = timeStr + ":00";
+        const dtStr = schedule.date + (timeStr ? "T" + timeStr : "T00:00:00");
+        const d = new Date(dtStr);
+        if (isNaN(d)) return null;
+        return d;
+      }
+
+      // Show browser notification + in-page popup
+      async function showReminderPopup(schedule, reminderAt) {
+        const key = `${schedule.id}__${reminderAt.toISOString()}`;
+        if (getShownReminders().includes(key)) return; // already shown
+
+        // Browser Notification
+        if (window.Notification && Notification.permission === "granted") {
+          try {
+            new Notification(schedule.title || "Nhắc lịch", {
+              body: `${schedule.location || ""} — ${schedule.time || ""}`,
+            });
+          } catch (e) {
+            console.warn("Notification failed", e);
+          }
+        }
+
+        // Play beep via WebAudio
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.value = 880;
+          g.gain.value = 0.05;
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start();
+          setTimeout(() => {
+            o.stop();
+            ctx.close();
+          }, 600);
+        } catch (e) {
+          /* ignore */
+        }
+
+        // In-page modal
+        const modal = document.getElementById("reminderModal");
+        document.getElementById("reminderTitle").textContent =
+          schedule.title || "Nhắc lịch";
+        document.getElementById("reminderBody").textContent = `${
+          schedule.date || ""
+        } ${schedule.time || ""} — ${schedule.location || ""}`;
+        modal.style.display = "block";
+
+        function dismiss() {
+          modal.style.display = "none";
+          addShownReminder(key);
+          removeHandlers();
+        }
+        function snooze() {
+          modal.style.display = "none";
+          addShownReminder(key);
+          removeHandlers();
+          // schedule a local re-notify after 5 minutes
+          setTimeout(() => {
+            showReminderPopup(schedule, new Date(Date.now() + 5 * 60 * 1000));
+          }, 5 * 60 * 1000);
+        }
+
+        function removeHandlers() {
+          document
+            .getElementById("reminderDismiss")
+            .removeEventListener("click", dismiss);
+          document
+            .getElementById("reminderSnooze")
+            .removeEventListener("click", snooze);
+        }
+
+        document
+          .getElementById("reminderDismiss")
+          .addEventListener("click", dismiss);
+        document
+          .getElementById("reminderSnooze")
+          .addEventListener("click", snooze);
+      }
+
+      // Poll schedules and check for upcoming reminders
+      let reminderPollInterval = null;
+      async function pollReminders() {
+        try {
+          const res = await fetch("/api/schedules");
+          if (!res.ok) return;
+          const schedules = await res.json();
+          const now = new Date();
+          for (const s of schedules) {
+            const eventDt = scheduleDateTime(s);
+            if (!eventDt) continue;
+            // compute reminder minutes
+            const remMinutes = parseReminderToMinutes(
+              s.reminder_time || s.notes || ""
+            );
+            const reminderAt = new Date(
+              eventDt.getTime() - remMinutes * 60 * 1000
+            );
+            // If reminderAt is within next 60 seconds and not in future far, show
+            if (
+              reminderAt <= new Date(now.getTime() + 60 * 1000) &&
+              reminderAt >= new Date(now.getTime() - 60 * 1000)
+            ) {
+              await showReminderPopup(s, reminderAt);
+            }
+          }
+        } catch (e) {
+          console.warn("pollReminders error", e);
+        }
+      }
+
+      function startReminderPolling() {
+        if (reminderPollInterval) clearInterval(reminderPollInterval);
+        // initial poll
+        pollReminders();
+        reminderPollInterval = setInterval(pollReminders, 30 * 1000); // every 30s
+      }
+
+      // Request permission and start polling on load
+      window.addEventListener("load", () => {
+        if (window.Notification && Notification.permission !== "granted") {
+          try {
+            Notification.requestPermission();
+          } catch (e) {}
+        }
+        startReminderPolling();
+      });
+      let currentParsedData = null;
+
+      async function parseText() {
+        const text = document.getElementById("parseText").value.trim();
+        const errorDiv = document.getElementById("parseError");
+
+        if (!text) {
+          errorDiv.textContent = "Vui lòng nhập văn bản";
+          errorDiv.classList.add("show");
+          return;
+        }
+
+        errorDiv.classList.remove("show");
+
+        try {
+          const response = await fetch("/api/parse", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text }),
+          });
+
+          if (!response.ok) throw new Error("Parse failed");
+
+          const data = await response.json();
+          currentParsedData = data;
+
+          displayParseResult(data);
+        } catch (error) {
+          errorDiv.textContent = "Lỗi: " + error.message;
+          errorDiv.classList.add("show");
+        }
+      }
+
+      function displayParseResult(data) {
+        const resultDiv = document.getElementById("parseResult");
+        const contentDiv = document.getElementById("parseResultContent");
+
+        let html = `
+                <p><strong>Ý định:</strong> ${
+                  data.intent || "Không xác định"
+                }</p>
+                <p><strong>Thời gian:</strong> ${
+                  data.time.length > 0
+                    ? JSON.stringify(data.time)
+                    : "Không tìm thấy"
+                }</p>
+                <p><strong>Địa điểm:</strong> ${
+                  data.location.length > 0
+                    ? data.location.join(", ")
+                    : "Không tìm thấy"
+                }</p>
+                <p><strong>Người tham gia:</strong> ${
+                  data.participants.length > 0
+                    ? data.participants.join(", ")
+                    : "Không tìm thấy"
+                }</p>
+                <p><strong>Ghi chú:</strong> ${data.notes || "Không có"}</p>
+            `;
+
+        contentDiv.innerHTML = html;
+        resultDiv.classList.add("show");
+      }
+
+      async function useAsSchedule() {
+        if (!currentParsedData) return;
+
+        const data = currentParsedData;
+        document.getElementById("title").value = document
+          .getElementById("parseText")
+          .value.substring(0, 100);
+        document.getElementById("category").value = data.intent || "";
+        if (data.location.length > 0) {
+          document.getElementById("location").value = data.location[0];
+        }
+        if (data.time.length > 0 && data.time[0].hour) {
+          document.getElementById("time").value =
+            String(data.time[0].hour).padStart(2, "0") + ":00";
+        }
+      }
+
+      async function addSchedule() {
+        const title = document.getElementById("title").value.trim();
+        const date = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+        const location = document.getElementById("location").value.trim();
+        const intent = document.getElementById("category").value;
+        const reminder = document.getElementById("reminder").value.trim();
+
+        const errorDiv = document.getElementById("addError");
+
+        if (!title || !date) {
+          errorDiv.textContent = "Vui lòng điền tiêu đề và ngày";
+          errorDiv.classList.add("show");
+          return;
+        }
+
+        errorDiv.classList.remove("show");
+
+        try {
+          const response = await fetch("/api/schedules", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title,
+              date,
+              time,
+              location,
+              intent,
+              reminder_time: reminder,
+              participants: [],
+            }),
+          });
+
+          if (!response.ok) throw new Error("Failed to add schedule");
+
+          document.getElementById("title").value = "";
+          document.getElementById("date").value = "";
+          document.getElementById("time").value = "";
+          document.getElementById("location").value = "";
+          document.getElementById("category").value = "";
+          document.getElementById("reminder").value = "";
+
+          loadSchedules();
+        } catch (error) {
+          errorDiv.textContent = "Lỗi: " + error.message;
+          errorDiv.classList.add("show");
+        }
+      }
+
+      async function loadSchedules() {
+        try {
+          const response = await fetch("/api/schedules");
+          const schedules = await response.json();
+          schedulesCache = schedules;
+          renderSchedules(schedules);
+        } catch (error) {
+          console.error("Error loading schedules:", error);
+        }
+      }
+
+      function renderSchedules(list) {
+        const listDiv = document.getElementById("schedulesList");
+        if (!list || list.length === 0) {
+          listDiv.innerHTML =
+            '<p style="text-align: center; color: #999;">Chưa có lịch trình nào</p>';
+          return;
+        }
+
+        listDiv.innerHTML = list
+          .map(
+            (s) => `
+                <div class="schedule-item">
+                    <div class="schedule-info">
+                        <div class="schedule-title">${s.title}</div>
+                        ${
+                          s.date
+                            ? `<div class="schedule-meta">📅 ${s.date} ${
+                                s.time || ""
+                              }</div>`
+                            : ""
+                        }
+                        ${
+                          s.location
+                            ? `<div class="schedule-meta">📍 ${s.location}</div>`
+                            : ""
+                        }
+                        ${
+                          s.intent_category
+                            ? `<span class="schedule-badge">${s.intent_category}</span>`
+                            : ""
+                        }
+                        ${
+                          s.reminder_time
+                            ? `<div class="schedule-meta">🔔 ${s.reminder_time}</div>`
+                            : ""
+                        }
+                    </div>
+                    <div class="schedule-actions">
+                        <button class="btn-small btn-edit" onclick="openEditModal(${
+                          s.id
+                        })">Sửa</button>
+                        <button class="btn-small btn-delete" onclick="deleteSchedule(${
+                          s.id
+                        })">Xóa</button>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Search handler
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) return renderSchedules(schedulesCache);
+        const filtered = schedulesCache.filter((s) => {
+          return (
+            (s.title || "").toLowerCase().includes(q) ||
+            (s.location || "").toLowerCase().includes(q) ||
+            (s.intent_category || "").toLowerCase().includes(q) ||
+            (s.date || "").toLowerCase().includes(q)
+          );
+        });
+        renderSchedules(filtered);
+      });
+
+      async function deleteSchedule(id) {
+        if (!confirm("Bạn chắc chắn muốn xóa?")) return;
+
+        try {
+          const response = await fetch(`/api/schedules/${id}`, {
+            method: "DELETE",
+          });
+          if (response.ok) {
+            loadSchedules();
+          }
+        } catch (error) {
+          alert("Lỗi: " + error.message);
+        }
+      }
+
+      // Edit modal handlers
+      function openEditModal(id) {
+        const s = schedulesCache.find((x) => x.id === id);
+        if (!s) return alert("Không tìm thấy lịch");
+        document.getElementById("edit_id").value = s.id;
+        document.getElementById("edit_title").value = s.title || "";
+        document.getElementById("edit_date").value = s.date || "";
+        document.getElementById("edit_time").value = s.time || "";
+        document.getElementById("edit_location").value = s.location || "";
+        document.getElementById("edit_category").value =
+          s.intent_category || "";
+        document.getElementById("edit_reminder").value = s.reminder_time || "";
+        try {
+          document.getElementById("edit_participants").value = JSON.parse(
+            s.participants || "[]"
+          ).join(", ");
+        } catch (e) {
+          document.getElementById("edit_participants").value =
+            s.participants || "";
+        }
+        document.getElementById("editModal").style.display = "block";
+      }
+
+      function closeEditModal() {
+        document.getElementById("editModal").style.display = "none";
+      }
+
+      async function saveEdit() {
+        const id = document.getElementById("edit_id").value;
+        const title = document.getElementById("edit_title").value.trim();
+        const date = document.getElementById("edit_date").value;
+        const time = document.getElementById("edit_time").value;
+        const location = document.getElementById("edit_location").value.trim();
+        const intent = document.getElementById("edit_category").value;
+        const reminder = document.getElementById("edit_reminder").value.trim();
+        const participantsRaw = document
+          .getElementById("edit_participants")
+          .value.trim();
+        const participants = participantsRaw
+          ? participantsRaw
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [];
+
+        try {
+          const payload = {
+            title,
+            date,
+            time,
+            location,
+            intent_category: intent,
+            reminder_time: reminder,
+            participants: JSON.stringify(participants),
+          };
+          const res = await fetch(`/api/schedules/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error("Update failed");
+          closeEditModal();
+          loadSchedules();
+        } catch (e) {
+          alert("Lỗi cập nhật: " + e.message);
+        }
+      }
+
+      // Initialize
+      window.addEventListener("load", () => {
+        loadSchedules();
+        // Set today's date as default
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("date").value = today;
+      });
+    </script>
+  </body>
+</html>

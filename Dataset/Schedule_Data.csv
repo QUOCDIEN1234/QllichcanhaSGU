@@ -1,0 +1,101 @@
+text,label
+"Nhắc tôi họp nhóm lúc 10h sáng mai ở phòng 304, nhắc trước 15 phút",meeting
+"Hẹn tôi đi siêu thị vào chiều nay ở VinMart, nhắc trước 30 phút",shopping
+"Nhắc tôi gọi bác sĩ lúc 8h sáng mai ở phòng khám Tâm An, nhắc trước 10 phút",appointment
+"Nhắc tôi sinh nhật Minh lúc 18h tối nay ở nhà Minh, nhắc trước 1 giờ",birthday
+"Nhắc tôi học Python từ 14h đến 16h ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đọc sách vào 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi đặt vé xem phim vào tối thứ 7 ở rạp Galaxy, nhắc trước 1 giờ",entertainment
+"Nhắc tôi họp khách hàng lúc 15h chiều mai ở phòng họp A, nhắc trước 30 phút",meeting
+"Hẹn tôi ôn tập tiếng Anh lúc 19h tối nay ở quán cà phê sách, nhắc trước 15 phút",study
+"Nhắc tôi thảo luận bài tập nhóm lúc 10h sáng thứ 3 ở phòng 205, nhắc trước 20 phút",meeting
+"Nhắc tôi đi tập gym lúc 6h sáng mai ở phòng tập Gold's Gym, nhắc trước 15 phút",gym
+"Hẹn tôi học đàn piano lúc 17h chiều nay ở trung tâm âm nhạc, nhắc trước 15 phút",piano
+"Nhắc tôi đi khám răng lúc 9h sáng mai ở nha khoa Smile, nhắc trước 20 phút",appointment
+"Hẹn tôi đi dạo công viên lúc 7h sáng mai ở công viên Thống Nhất, nhắc trước 15 phút",entertainment
+    "Nhắc tôi làm bài tập toán lúc 15h chiều nay ở nhà, nhắc trước 15 phút",study
+"Hẹn tôi đi mua sắm lúc 17h chiều nay ở Vincom, nhắc trước 15 phút",shopping
+"Nhắc tôi họp dự án lúc 11h sáng mai ở phòng họp B, nhắc trước 15 phút",meeting
+"Nhắc tôi học tiếng Nhật lúc 18h tối nay ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim lúc 19h tối nay ở rạp Lotte Cinema, nhắc trước 30 phút",entertainment
+"Nhắc tôi tham gia lớp yoga lúc 6h tối nay ở trung tâm Yoga, nhắc trước 15 phút",yoga
+"Nhắc tôi họp nhóm marketing lúc 10h sáng mai ở phòng 301, nhắc trước 15 phút",meeting
+"Hẹn tôi học vẽ lúc 16h chiều nay ở trung tâm mỹ thuật, nhắc trước 15 phút",study
+"Nhắc tôi đọc sách khoa học lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập thể dục buổi chiều lúc 17h ở sân thể thao, nhắc trước 15 phút",gym
+"Hẹn tôi đi cafe với bạn lúc 16h chiều nay ở quán Highlands Coffee, nhắc trước 10 phút",entertainment
+"Nhắc tôi chuẩn bị bài thuyết trình lúc 14h chiều mai ở phòng họp B, nhắc trước 20 phút",meeting
+"Nhắc tôi học lập trình AI lúc 19h tối nay ở nhà, nhắc trước 15 phút",study
+"Hẹn tôi đi bơi lúc 7h sáng mai ở hồ bơi Golden Pool, nhắc trước 15 phút",gym
+"Nhắc tôi mua sắm đồ dùng học tập lúc 18h chiều nay ở nhà sách Fahasa, nhắc trước 20 phút",shopping
+"Nhắc tôi tham gia lớp học kỹ năng mềm lúc 10h sáng mai ở trung tâm đào tạo, nhắc trước 20 phút",study
+"Nhắc tôi họp nhóm thiết kế lúc 11h sáng mai ở phòng 306, nhắc trước 15 phút",meeting
+"Hẹn tôi học vẽ tranh lúc 16h chiều nay ở trung tâm mỹ thuật, nhắc trước 15 phút",study
+"Nhắc tôi gọi bác sĩ tai mũi họng lúc 9h sáng mai ở phòng khám HappyCare, nhắc trước 20 phút",appointment
+"Hẹn tôi đọc sách tiếng Anh lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập gym buổi sáng lúc 6h ở phòng Gold's Gym, nhắc trước 15 phút",gym
+"Hẹn tôi đi mua sắm thực phẩm lúc 17h chiều nay ở siêu thị BigC, nhắc trước 15 phút",shopping
+"Nhắc tôi học Python nâng cao lúc 14h chiều mai ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim hoạt hình lúc 19h tối nay ở rạp Galaxy, nhắc trước 30 phút",entertainment
+"Nhắc tôi thảo luận dự án nhóm lúc 10h sáng mai ở phòng 203, nhắc trước 15 phút",meeting
+"Nhắc tôi chuẩn bị slide thuyết trình lúc 15h chiều nay ở phòng họp A, nhắc trước 20 phút",meeting
+"Nhắc tôi họp nhóm marketing lúc 10h sáng mai ở phòng 307, nhắc trước 15 phút",meeting
+"Hẹn tôi học tiếng Pháp lúc 17h chiều nay ở trung tâm ngoại ngữ, nhắc trước 15 phút",study
+"Nhắc tôi đi khám răng định kỳ lúc 9h sáng mai ở nha khoa Smile, nhắc trước 20 phút",appointment
+"Hẹn tôi đọc sách về khoa học lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập yoga buổi tối lúc 18h ở trung tâm Yoga, nhắc trước 15 phút",yoga
+"Hẹn tôi đi mua sắm quần áo lúc 16h chiều nay ở Vincom, nhắc trước 15 phút",shopping
+"Nhắc tôi học lập trình AI lúc 14h chiều mai ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim lúc 19h tối nay ở rạp Lotte Cinema, nhắc trước 30 phút",entertainment
+"Nhắc tôi thảo luận bài tập nhóm lúc 10h sáng mai ở phòng 202, nhắc trước 15 phút",meeting
+"Nhắc tôi chuẩn bị báo cáo dự án lúc 15h chiều nay ở văn phòng, nhắc trước 20 phút",meeting
+"Nhắc tôi họp nhóm dự án lúc 9h sáng mai ở phòng 309, nhắc trước 15 phút",meeting
+"Hẹn tôi học tiếng Anh lúc 17h chiều nay ở trung tâm ngoại ngữ, nhắc trước 15 phút",study
+"Nhắc tôi đi khám tim mạch lúc 8h sáng mai ở phòng khám Tâm An, nhắc trước 20 phút",appointment
+"Hẹn tôi đọc sách kỹ năng lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập yoga buổi sáng lúc 6h ở trung tâm Yoga, nhắc trước 15 phút",yoga
+"Hẹn tôi đi mua sắm thực phẩm lúc 17h chiều nay ở siêu thị CoopMart, nhắc trước 15 phút",shopping
+"Nhắc tôi học Python nâng cao lúc 14h chiều mai ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim hành động lúc 19h tối nay ở rạp CGV, nhắc trước 30 phút",entertainment
+"Nhắc tôi thảo luận bài tập nhóm lúc 10h sáng mai ở phòng 205, nhắc trước 15 phút",meeting
+"Nhắc tôi chuẩn bị báo cáo dự án lúc 15h chiều nay ở văn phòng, nhắc trước 20 phút",meeting
+"Nhắc tôi họp nhóm kỹ thuật lúc 10h sáng mai ở phòng 310, nhắc trước 15 phút",meeting
+"Hẹn tôi học vẽ lúc 16h chiều nay ở trung tâm mỹ thuật, nhắc trước 15 phút",study
+"Nhắc tôi đi khám răng lúc 9h sáng mai ở nha khoa Smile, nhắc trước 20 phút",appointment
+"Hẹn tôi đọc sách về khoa học lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập gym buổi chiều lúc 17h ở phòng Gold's Gym, nhắc trước 15 phút",gym
+"Hẹn tôi đi mua sắm quần áo lúc 16h chiều nay ở Vincom, nhắc trước 15 phút",shopping
+"Nhắc tôi học lập trình AI lúc 14h chiều mai ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim hoạt hình lúc 19h tối nay ở rạp Galaxy, nhắc trước 30 phút",entertainment
+"Nhắc tôi thảo luận bài tập nhóm lúc 10h sáng mai ở phòng 206, nhắc trước 15 phút",meeting
+"Nhắc tôi chuẩn bị slide thuyết trình lúc 14h chiều nay ở phòng họp B, nhắc trước 20 phút",meeting
+"Nhắc tôi họp nhóm marketing lúc 10h sáng mai ở phòng 311, nhắc trước 15 phút",meeting
+"Hẹn tôi học tiếng Pháp lúc 17h chiều nay ở trung tâm ngoại ngữ, nhắc trước 15 phút",study
+"Nhắc tôi đi khám tim mạch lúc 8h sáng mai ở phòng khám HappyCare, nhắc trước 20 phút",appointment
+"Hẹn tôi đọc sách kỹ năng mềm lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập yoga buổi sáng lúc 6h ở trung tâm Yoga, nhắc trước 15 phút",yoga
+"Hẹn tôi đi mua sắm thực phẩm lúc 17h chiều nay ở siêu thị BigC, nhắc trước 15 phút",shopping
+"Nhắc tôi học Python nâng cao lúc 14h chiều mai ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim hành động lúc 19h tối nay ở rạp Lotte Cinema, nhắc trước 30 phút",entertainment
+"Nhắc tôi thảo luận bài tập nhóm lúc 10h sáng mai ở phòng 207, nhắc trước 15 phút",meeting
+"Nhắc tôi chuẩn bị báo cáo dự án lúc 15h chiều nay ở văn phòng, nhắc trước 20 phút",meeting
+"Nhắc tôi họp nhóm thiết kế lúc 11h sáng mai ở phòng 312, nhắc trước 15 phút",meeting
+"Hẹn tôi học tiếng Anh lúc 17h chiều nay ở trung tâm ngoại ngữ, nhắc trước 15 phút",study
+"Nhắc tôi đi khám răng định kỳ lúc 9h sáng mai ở nha khoa Smile, nhắc trước 20 phút",appointment
+"Hẹn tôi đọc sách về kỹ năng lãnh đạo lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập yoga buổi tối lúc 18h ở trung tâm Yoga, nhắc trước 15 phút",yoga
+"Hẹn tôi đi mua sắm quần áo lúc 16h chiều nay ở Vincom, nhắc trước 15 phút",shopping
+"Nhắc tôi học lập trình web lúc 14h chiều mai ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim tối nay lúc 19h ở rạp CGV, nhắc trước 30 phút",entertainment
+"Nhắc tôi thảo luận bài tập nhóm lúc 10h sáng mai ở phòng 208, nhắc trước 15 phút",meeting
+"Nhắc tôi chuẩn bị báo cáo tài chính lúc 15h chiều nay ở văn phòng, nhắc trước 20 phút",meeting
+"Nhắc tôi họp nhóm marketing lúc 10h sáng mai ở phòng 313, nhắc trước 15 phút",meeting
+"Hẹn tôi học vẽ tranh lúc 16h chiều nay ở trung tâm mỹ thuật, nhắc trước 15 phút",study
+"Nhắc tôi gọi bác sĩ tai mũi họng lúc 9h sáng mai ở phòng khám HappyCare, nhắc trước 20 phút",appointment
+"Hẹn tôi đọc sách về NLP lúc 20h tối nay ở thư viện, nhắc trước 10 phút",study
+"Nhắc tôi tập gym buổi sáng lúc 6h ở phòng Gold's Gym, nhắc trước 15 phút",gym
+"Hẹn tôi đi mua sắm thực phẩm lúc 17h chiều nay ở siêu thị BigC, nhắc trước 15 phút",shopping
+"Nhắc tôi học Python nâng cao lúc 14h chiều mai ở nhà, nhắc trước 20 phút",study
+"Hẹn tôi đi xem phim hoạt hình lúc 19h tối nay ở rạp Galaxy, nhắc trước 30 phút",entertainment
+"Nhắc tôi thảo luận dự án nhóm lúc 10h sáng mai ở phòng 209, nhắc trước 15 phút",meeting
+"Nhắc tôi chuẩn bị slide thuyết trình lúc 14h chiều nay ở phòng họp C, nhắc trước 20 phút",meeting
